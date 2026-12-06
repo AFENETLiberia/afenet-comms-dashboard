@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFENET Communications Intelligence &mdash; 6 December 2026 (Run #104)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1a2233; --muted:#5b6678; --line:#e4e8f0;
+  --tw:#1da1f2; --fb:#4267b2; --ln:#0a66c2; --ig:#e1306c; --teal:#00b389; --purple:#6d4fe5; --indigo:#4f46e5;
+  --green:#16a34a; --amber:#d97706; --red:#dc2626;
+  --shadow:0 2px 10px rgba(26,34,51,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:24px}
+a{color:var(--ln);text-decoration:none}
+a:hover{text-decoration:underline}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:34px 30px;color:#fff;
+  background:radial-gradient(900px 300px at 85% -20%,rgba(0,200,140,.45),transparent),linear-gradient(120deg,#0f2547,#163a6b 60%,#1d4e8f);
+  box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+.hero p{margin:0;color:#cfe0f5;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.18)}
+.pill i{font-size:15px}
+.sec{margin-top:30px}
+.sec h2{font-size:17px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.sec h2 .bar{width:5px;height:20px;border-radius:3px;background:var(--ln)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{position:relative;overflow:hidden;border-radius:14px;padding:16px;color:#fff;box-shadow:var(--shadow)}
+.kpi .orb{position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.16)}
+.kpi i{font-size:20px;opacity:.95}
+.kpi .lbl{font-size:12px;opacity:.92;margin-top:6px}
+.kpi .num{font-size:26px;font-weight:800;line-height:1.1;margin-top:2px}
+.kpi .note{font-size:11px;opacity:.85;margin-top:3px}
+.k1{background:linear-gradient(135deg,#16a34a,#15803d)}
+.k2{background:linear-gradient(135deg,#0a66c2,#073d77)}
+.k3{background:linear-gradient(135deg,#b91c1c,#7f1d1d)}
+.k4{background:linear-gradient(135deg,#0f766e,#115e59)}
+.k5{background:linear-gradient(135deg,#0d3a2a,#0a5040)}
+.k6{background:linear-gradient(135deg,#1a1040,#2a1a60)}
+.k7{background:linear-gradient(135deg,#b45309,#92400e)}
+.k8{background:linear-gradient(135deg,#7a3ea3,#54287a)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.web{border-top:4px solid var(--teal)}
+.cols3{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:18px}
+.sub h4{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.big{font-size:22px;font-weight:800}
+.chip{display:inline-block;font-size:11px;background:#eef2f9;color:var(--muted);border-radius:6px;padding:2px 7px;margin-left:6px}
+.chip-warn{display:inline-block;font-size:11px;background:#fef9e7;color:#92400e;border-radius:6px;padding:2px 7px;margin-left:6px;font-weight:700}
+.chip-red{display:inline-block;font-size:11px;background:#fdeaea;color:#b91c1c;border-radius:6px;padding:2px 7px;margin-left:6px;font-weight:700}
+.chip-green{display:inline-block;font-size:11px;background:#dcfce7;color:#166534;border-radius:6px;padding:2px 7px;margin-left:6px;font-weight:700}
+.chip-blue{display:inline-block;font-size:11px;background:#e7f0fd;color:#1d4ed8;border-radius:6px;padding:2px 7px;margin-left:6px;font-weight:700}
+ol.stories{margin:0;padding-left:18px}
+ol.stories li{margin-bottom:7px;font-size:13px}
+.align li{list-style:none;font-size:13px;margin-bottom:6px;display:flex;gap:7px;align-items:flex-start}
+.align{padding:0;margin:0}
+.yes{color:var(--green);font-weight:800}
+.no{color:var(--red);font-weight:800}
+.mid{color:var(--amber);font-weight:800}
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plat{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.plat .top{height:5px}
+.plat .body{padding:15px}
+.plat h3{margin:0 0 2px;font-size:14px;display:flex;align-items:center;gap:7px}
+.plat .handle{font-size:12px;color:var(--muted);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-top:1px dashed var(--line);gap:10px}
+.row span:last-child{font-weight:700;text-align:right}
+.badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#eef2f9;color:var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);position:relative}
+.rank{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:14px}
+.gold{background:#d4af37}.silver{background:#9aa3ad}.bronze{background:#b87333}
+.post .txt{font-size:13px;margin:10px 0}
+.post .meta{font-size:11px;color:var(--muted)}
+.post .stats{display:flex;gap:14px;margin-top:8px;font-size:12.5px;font-weight:700}
+.tag-top{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;background:#fff7e6;color:#b45309;border:1px solid #f0d9a8;border-radius:999px;padding:2px 8px}
+.tag-stale{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;background:#eef2f9;color:#475569;border:1px solid #cbd5e1;border-radius:999px;padding:2px 8px}
+.stk{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.stk:first-child{border-top:none}
+.av{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.stk .d{flex:1}
+.t-green{background:#e7f6ec;color:var(--green);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-amber{background:#fdf0e1;color:var(--amber);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-red{background:#fdeaea;color:var(--red);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-blue{background:#e7f0fd;color:var(--ln);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.t-grey{background:#eef2f9;color:var(--muted);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sentbar{display:flex;height:30px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:700;color:#fff}
+.sentbar div{display:flex;align-items:center;justify-content:center}
+.callout{margin-top:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:12px;font-size:13px;color:#065f46}
+.callout.warn{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+.callout.red{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+.watch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wl{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:13px;box-shadow:var(--shadow)}
+.wl.hi{border-left-color:var(--red)}.wl.me{border-left-color:var(--amber)}.wl.lo{border-left-color:var(--green)}
+.wl .p{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff}
+.p.hi{background:var(--red)}.p.me{background:var(--amber)}.p.lo{background:var(--green)}
+.wl h4{margin:8px 0 5px;font-size:13.5px}
+.wl p{margin:0;font-size:12.5px;color:var(--muted)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px;box-shadow:var(--shadow)}
+.an{width:28px;height:28px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.an.r{background:var(--red)}.an.a{background:var(--amber)}.an.b{background:var(--ln)}
+.act h4{margin:0 0 4px;font-size:13.5px}
+.act p{margin:0;font-size:12.5px;color:var(--muted)}
+.urg{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:5px;display:inline-block}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chartbox{position:relative;height:300px}
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.dt th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+table.dt td{padding:7px 8px;border-bottom:1px solid var(--line)}
+code{background:#eef2f9;border-radius:4px;padding:1px 5px;font-size:12px;word-break:break-all}
+footer{margin-top:34px;padding:18px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.banner{background:linear-gradient(90deg,#7f1d1d,#dc2626);color:#fff;border-radius:12px;padding:14px 18px;display:flex;align-items:flex-start;gap:12px;margin-top:12px;font-size:13.5px}
+.banner i{font-size:22px;flex-shrink:0;margin-top:2px}
+.banner strong{font-size:15px}
+.banner-item{margin-bottom:6px}
+.banner-item:last-child{margin-bottom:0}
+.banner.win{background:linear-gradient(90deg,#065f46,#059669)}
+.banner.amber{background:linear-gradient(90deg,#92400e,#d97706)}
+.corr{background:linear-gradient(90deg,#1e3a8a,#2563eb);color:#fff;border-radius:12px;padding:14px 18px;display:flex;align-items:flex-start;gap:12px;margin-top:12px;font-size:13.5px}
+.corr i{font-size:22px;flex-shrink:0;margin-top:2px}
+.corr strong{font-size:15px}
+.closed{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cl{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:12px;font-size:12.5px;color:#065f46}
+.cl strong{display:block;font-size:13px;margin-bottom:3px}
+.cl.open{background:#fef2f2;border-color:#fecaca;color:#7f1d1d}
+.cl.amb{background:#fffbeb;border-color:#fcd34d;color:#78350f}
+.brk{background:#fff;border:1px solid #bfdbfe;border-left:5px solid var(--ln);border-radius:10px;padding:14px;font-size:13px;margin-top:12px}
+.emptytabs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.etab{flex:1;min-width:150px;background:#f8fafd;border:1px dashed #cbd5e1;border-radius:8px;padding:16px 12px;text-align:center}
+.etab .tn{font-size:12.5px;font-weight:700;color:var(--ink)}
+.etab .tv{font-size:11.5px;color:var(--red);font-weight:700;margin-top:6px}
+.etab .tv.ok{color:var(--green)}
+#gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(900px 400px at 70% 10%,rgba(0,200,140,.25),transparent),linear-gradient(120deg,#0f2547,#163a6b 60%,#1d4e8f)}
+.gatebox{background:#fff;border-radius:16px;padding:34px 30px;width:340px;max-width:90vw;box-shadow:0 14px 50px rgba(0,0,0,.35);text-align:center}
+.gatebox .logo{width:52px;height:52px;border-radius:14px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;background:linear-gradient(135deg,#0f2547,#1d4e8f)}
+.gatebox h2{margin:0 0 4px;font-size:17px;color:var(--ink)}
+.gatebox p{margin:0 0 18px;font-size:12.5px;color:var(--muted)}
+.gatebox input{width:100%;padding:11px 13px;margin-bottom:11px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#f8fafd}
+.gatebox input:focus{outline:2px solid #1d4e8f33;border-color:#1d4e8f}
+.gatebox button{width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(120deg,#0f2547,#1d4e8f);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.gatebox button:hover{filter:brightness(1.15)}
+#gateErr{display:none;color:var(--red);font-size:12px;margin-top:10px;font-weight:600}
+#dash{display:none}
+.refresh-btn{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:8px 16px;border:none;border-radius:999px;
+  background:#00c88c;color:#06281d;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.refresh-btn:hover{filter:brightness(1.08)}
+.logout-btn{display:inline-flex;align-items:center;gap:6px;margin-top:16px;margin-left:10px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;color:#fff;font-size:12.5px;font-weight:600;cursor:pointer}
+.cd{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+.cdx{background:#fff7ed;border:1px solid #fed7aa;border-left:5px solid var(--red);border-radius:10px;padding:14px}
+.cdx.crit{background:#fef2f2;border-color:#fecaca;border-left-color:#7f1d1d}
+.cdx.ok{background:#ecfdf5;border-color:#a7f3d0;border-left-color:#059669}
+.cdx .hd{font-size:13.5px;font-weight:800;color:#7c2d12}
+.cdx.ok .hd{color:#065f46}
+.cdx .tm{font-size:24px;font-weight:800;color:var(--red);margin:4px 0}
+.cdx.ok .tm{color:#059669}
+.cdx .sb{font-size:12px;color:#7c2d12}
+.cdx.ok .sb{color:#065f46}
+@media(max-width:860px){.kpis,.plats,.closed{grid-template-columns:repeat(2,1fr)}.cols3,.cols2,.posts,.watch,.acts,.cd{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div id="gate">
+  <div class="gatebox">
+    <div class="logo"><i class="ti ti-shield-lock"></i></div>
+    <h2>AFENET Comms Intelligence</h2>
+    <p>Restricted dashboard — sign in to continue</p>
+    <form id="gateForm">
+      <input type="text" id="gateUser" placeholder="Username" autocomplete="username" required>
+      <input type="password" id="gatePass" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <div id="gateErr">Incorrect username or password.</div>
+  </div>
+</div>
+<style>
+.banner code,.corr code{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.banner a,.corr a{color:#fff;text-decoration:underline}
+@media(max-width:860px){table.dt{display:block;overflow-x:auto;white-space:normal}.sentbar{font-size:10px}}
+</style><div id="dash"><div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <h1>AFENET Communications Intelligence</h1>
+    <p>Sunday, 6 December 2026 &middot; Run #104 &middot; 08:10 UTC (08:10 GMT Monrovia / 11:10 EAT) &middot; vs Run #103 (5 Dec)</p>
+    <div class="pills">
+      <span class="pill"><i class="ti ti-brand-x"></i> @AFENETAfrica</span>
+      <span class="pill"><i class="ti ti-brand-facebook"></i> AFENETAfrica</span>
+      <span class="pill"><i class="ti ti-brand-instagram"></i> @afenetafrica_official</span>
+      <span class="pill"><i class="ti ti-brand-linkedin"></i> African Field Epidemiology Network</span>
+      <span class="pill" style="background:rgba(0,200,140,.28);border-color:rgba(0,200,140,.45)"><i class="ti ti-world"></i> afenet.net</span>
+    </div>
+    <button class="refresh-btn" onclick="location.replace(location.pathname+'?t='+Date.now())"><i class="ti ti-refresh"></i> Refresh &mdash; load latest update</button>
+    <button class="logout-btn" onclick="sessionStorage.removeItem('afenet_auth');location.reload()"><i class="ti ti-logout"></i> Sign out</button>
+  </div>
+
+  <!-- LEAD FINDING -->
+  <div class="banner">
+    <i class="ti ti-alert-triangle"></i>
+    <div>
+      <strong>Lead finding &mdash; the gap now has a number, and it is AFENET's own metric.</strong>
+      <div class="banner-item" style="margin-top:7px">WHO <strong>Disease Outbreak News 632</strong>, published <strong>4 December 2026</strong>, reports that as of 2 December the Bundibugyo-virus outbreak stood at <strong>12,550 confirmed cases, 6,209 confirmed deaths, CFR 49.5%</strong> and 3,512 recoveries across <strong>69 health zones and 249 health areas in eight DRC provinces</strong>, with <strong>active transmission in 44 of the 69 affected zones</strong>. Ituri alone holds 8,341 cases and 3,946 deaths &mdash; 66.4% of the national caseload. WHO assesses the risk in the DRC as &ldquo;very high&rdquo;.</div>
+      <div class="banner-item">The operative sentence for AFENET: <strong>&ldquo;Weekly contact follow-up rates have been ranging between 79 and 84% in the last eight weeks, below the 95% operational target, with the lowest performance in Nord Kivu.&rdquo;</strong> The 21-day average of contacts seen daily is <strong>81% against a required 95%</strong>.</div>
+      <div class="banner-item">Contact follow-up is field epidemiology work. AFENET's own last published figure was <strong>359 African Corps of Disease Detectives across nine provinces</strong>, 64,790 alerts and 347,159 contacts followed &mdash; in an article dated <strong>15 October 2026, now 52 days old</strong>. Six substantial articles went up in the last fortnight and <strong>not one mentions Ebola</strong>. <strong>AFENET is named in neither WHO DON632 nor the Africa CDC briefing of 4 December.</strong> That is the exposure: not criticism, but absence from the record donors are reading.</div>
+    </div>
+  </div>
+
+  <!-- PIPELINE CLOSED -->
+  <div class="banner win">
+    <i class="ti ti-circle-check"></i>
+    <div>
+      <strong>Publishing pipeline &mdash; closed, confirmed for a second consecutive run.</strong>
+      <div class="banner-item" style="margin-top:7px">The live site at <a href="https://comms.afenet.org/" target="_blank">comms.afenet.org</a> serves <strong>Run #103, Saturday 5 December 2026</strong> &mdash; the previous run, exactly what it should be serving. <code>archive.html</code> lists <strong>5 December 2026</strong> as its newest entry across <strong>99 entries</strong>. Yesterday's run predicted this and the prediction landed: three consecutive cache and pipeline predictions have now held. <strong>Nothing is to be re-run, re-credentialed or pushed.</strong></div>
+    </div>
+  </div>
+
+  <!-- MEASUREMENT INTEGRITY -->
+  <div class="corr">
+    <i class="ti ti-ruler-measure"></i>
+    <div>
+      <strong>Measurement integrity notice.</strong>
+      <div class="banner-item" style="margin-top:7px"><strong>Facebook and Instagram:</strong> login-gated for an eighteenth consecutive run &mdash; reported as <code>N/A (login-gated)</code>, never estimated. <strong>LinkedIn:</strong> the live company page was not readable this run and the search-derived follower figure is unstable, so <strong>no LinkedIn follower count is reported at all</strong>. <strong>X:</strong> series suspended, eighteenth identical read.</div>
+      <div class="banner-item"><strong>Cached copies:</strong> today's homepage read is fresh (06:24 UTC, 6 Dec). The <code>/events/</code> copy available to this run dates from 3 December and the <code>/ebola-updates/</code> copy from 5 December, so those two clocks are read from copies up to three days old. The direction of both findings is unaffected; the exact day counts carry that caveat. <strong>Egress:</strong> the workspace proxy refuses direct connections to afenet.net, so a browser render has been unavailable for a seventh consecutive run.</div>
+    </div>
+  </div>
+
+  <!-- CORRECTIONS -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--amber)"></span> Corrections ledger</h2>
+    <div class="closed">
+      <div class="cl"><strong>Counters &ldquo;stuck at zero&rdquo;</strong>Withdrawn at Run #100, stays withdrawn. All eight render <code>0</code> again today, but they are JavaScript-animated and a static fetch cannot distinguish a broken counter from a placeholder awaiting animation. Not reinstated.</div>
+      <div class="cl amb"><strong>&ldquo;/ebola-updates/ is empty&rdquo;</strong>Narrowed, holds. A static fetch renders only three headings with no prose, but the <code>og:description</code> contains background text, so content probably exists in source. The defensible finding is the <strong>unmodified date &mdash; 29 June 2026, 160 days</strong>.</div>
+      <div class="cl amb"><strong>World Diabetes Day staleness</strong><em>Narrowed today.</em> The title reads &ldquo;14 November 2026&rdquo;, 22 days past, but the listing shows a range of &ldquo;November 14 &ndash; December 15&rdquo;, so the record may still be inside its own window. The hard finding is the <strong>mis-link</strong>, not the staleness.</div>
+      <div class="cl"><strong>Publishing pipeline</strong>Closed permanently. Confirmed current for a second consecutive run &mdash; Run #103 live, archive at 5 December. No further action and no re-opening.</div>
+    </div>
+  </div>
+
+  <!-- CHANGE LOG -->
+  <div class="sec">
+    <h2><span class="bar"></span> What changed since Run #103</h2>
+    <div class="card">
+      <ol class="stories">
+        <li><strong>The lead finding gained a number.</strong> WHO DON632 (4 Dec) puts weekly contact follow-up at <strong>79&ndash;84% against a 95% target</strong>, 21-day average <strong>81%</strong>, worst in Nord Kivu. Yesterday's finding was an absence; today it is an absence from a named, quantified shortfall in AFENET's own workstream.</li>
+        <li><strong>Higher authoritative case count.</strong> WHO DON632 reports <strong>12,550 cases / 6,209 deaths / CFR 49.5%</strong> as of 2 December, above the Africa CDC briefing figure of 12,515 / 6,166 that this report cited yesterday. Both are today's fetched reads; the WHO DON is the more recent count date.</li>
+        <li><strong>Pipeline confirmation held a second time.</strong> Live site now serves Run #103 and the archive lists 5 December across 99 entries. The item stays closed.</li>
+        <li><strong>X series suspended for an eighteenth run.</strong> Identical six status IDs, identical counters, now <strong>408 hours</strong>. Newest visible post is <strong>425.7 hours</strong> old &mdash; an upper bound on visibility.</li>
+        <li><strong>One claim narrowed.</strong> The World Diabetes Day entry's date range runs to 15 December, so &ldquo;past event shown as upcoming&rdquo; is weaker than previously stated. The mis-link stands.</li>
+        <li><strong>Website unchanged and healthy.</strong> Newest article still 2 December (4 days). Six articles in the fortnight, ten in thirty days. Content freshness is not the problem.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="sec">
+    <h2><span class="bar"></span> KPI summary</h2>
+    <div class="kpis">
+      <div class="kpi k1"><div class="orb"></div><i class="ti ti-news"></i><div class="lbl">Website news (14 days)</div><div class="num">6</div><div class="note">22 Nov &ndash; 6 Dec &middot; 10 in 30 days</div></div>
+      <div class="kpi k2"><div class="orb"></div><i class="ti ti-brand-x"></i><div class="lbl">X followers</div><div class="num">3,760?</div><div class="note">Unlabelled pair in a frozen widget</div></div>
+      <div class="kpi k3"><div class="orb"></div><i class="ti ti-eye-off"></i><div class="lbl">X posts visible, 7 days</div><div class="num">0</div><div class="note">Upper bound &mdash; not proof of silence</div></div>
+      <div class="kpi k4"><div class="orb"></div><i class="ti ti-heart"></i><div class="lbl">Likes / reposts (stale)</div><div class="num">21 / 6</div><div class="note">17&ndash;18 Nov window, 18th read</div></div>
+      <div class="kpi k5"><div class="orb"></div><i class="ti ti-calendar-event"></i><div class="lbl">Upcoming events</div><div class="num">1</div><div class="note">And it is mis-linked</div></div>
+      <div class="kpi k6"><div class="orb"></div><i class="ti ti-brand-linkedin"></i><div class="lbl">LinkedIn followers</div><div class="num">N/A</div><div class="note">Live page not readable this run</div></div>
+      <div class="kpi k7"><div class="orb"></div><i class="ti ti-lock"></i><div class="lbl">Facebook / Instagram</div><div class="num">N/A</div><div class="note">Login-gated, 18th run</div></div>
+      <div class="kpi k8"><div class="orb"></div><i class="ti ti-clock-exclamation"></i><div class="lbl">Days since last Ebola post</div><div class="num">52</div><div class="note">Last published 15 October 2026</div></div>
+    </div>
+    <div class="callout warn"><strong>Dominant theme:</strong> FETP capacity building in Francophone West Africa &mdash; with Ebola entirely absent. <strong>Sentiment:</strong> positive on owned channels, zero negative, but external exposure raised from 4% to 8%.</div>
+  </div>
+
+  <!-- EBOLA CONTEXT -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--red)"></span> The emergency AFENET is not publishing about</h2>
+    <div class="card">
+      <div class="cols3">
+        <div class="sub">
+          <h4>WHO DON632 &middot; as of 2 Dec 2026</h4>
+          <div class="big" style="color:var(--red)">12,550</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:2px 0 10px">confirmed cases</p>
+          <div class="big" style="color:var(--red)">6,209</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:2px 0 10px">confirmed deaths &middot; CFR <strong>49.5%</strong></p>
+          <div class="row"><span>Recoveries</span><span>3,512</span></div>
+          <div class="row"><span>Health zones affected</span><span>69</span></div>
+          <div class="row"><span>Active transmission</span><span>44 of 69</span></div>
+          <div class="row"><span>Health areas</span><span>249 in 8 provinces</span></div>
+          <div class="row"><span>Ituri share of cases</span><span>8,341 (66.4%)</span></div>
+          <div class="row"><span>WHO risk assessment</span><span style="color:var(--red)">Very high</span></div>
+        </div>
+        <div class="sub">
+          <h4>The gap WHO names</h4>
+          <div class="big" style="color:var(--red)">81%</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:2px 0 10px">21-day average of contacts seen daily, against a required threshold of <strong>95%</strong></p>
+          <div class="row"><span>Weekly range, last 8 weeks</span><span>79&ndash;84%</span></div>
+          <div class="row"><span>Operational target</span><span>95%</span></div>
+          <div class="row"><span>Worst-performing province</span><span>Nord Kivu</span></div>
+          <p style="font-size:12.5px;margin:12px 0 0">WHO lists the response constraints as <strong>delayed payment of field workers, insufficient mobility, poor network connectivity, insecurity and community resistance</strong>. Contact follow-up is field epidemiology work.</p>
+        </div>
+        <div class="sub">
+          <h4>What AFENET has, and has not said</h4>
+          <div class="row"><span>ACoDD deployed (last published)</span><span>359</span></div>
+          <div class="row"><span>Provinces covered</span><span>9</span></div>
+          <div class="row"><span>Alerts handled</span><span>64,790</span></div>
+          <div class="row"><span>Contacts followed</span><span>347,159</span></div>
+          <div class="row"><span>Date of that article</span><span style="color:var(--red)">15 Oct 2026</span></div>
+          <div class="row"><span>Days since</span><span style="color:var(--red)">52</span></div>
+          <div class="row"><span>Fortnight articles mentioning Ebola</span><span style="color:var(--red)">0 of 6</span></div>
+          <div class="row"><span>Named in WHO DON632</span><span class="no">No</span></div>
+          <div class="row"><span>Named in Africa CDC briefing</span><span class="no">No</span></div>
+          <div class="callout red" style="margin-top:12px">AFENET supplies the workforce for the one indicator the world's health authority has singled out as below target, and has published nothing about it for seven weeks and three days.</div>
+        </div>
+      </div>
+      <div class="brk"><strong>Figure reconciliation.</strong> Yesterday's run cited the Africa CDC briefing of 4 December at 12,515 cases / 6,166 deaths / CFR 49.3%. Today's run reads WHO DON632, also published 4 December but counting as of 2 December, at 12,550 / 6,209 / 49.5%. Both numbers were fetched today from their own sources; neither is a revision of the other, and the small difference is a difference of counting authority rather than a correction. Wikipedia's figures (9,847 / 4,761, as of 22&ndash;24 October) are roughly six weeks behind and are <strong>not</strong> used in this report's trend statements.</div>
+    </div>
+  </div>
+
+  <!-- WEBSITE -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--teal)"></span> Website &mdash; afenet.net</h2>
+    <div class="card web">
+      <div class="cols3">
+        <div class="sub">
+          <h4>Content freshness</h4>
+          <div class="big" style="color:var(--green)">4 days</div>
+          <p style="font-size:12.5px;color:var(--muted);margin:2px 0 10px">Newest article: <strong>2 December 2026</strong></p>
+          <div class="row"><span>Articles, last 14 days</span><span>6</span></div>
+          <div class="row"><span>Articles, last 30 days</span><span>10</span></div>
+          <div class="row"><span>Nov/Dec 2026 share of latest 12</span><span>10 of 12</span></div>
+          <div class="row"><span>Cadence</span><span class="yes">Steady&ndash;accelerating</span></div>
+          <div class="callout" style="margin-top:12px">Tenth consecutive run in which content freshness is in good shape. Content production is <strong>not</strong> this organisation's communications problem.</div>
+        </div>
+        <div class="sub">
+          <h4>Recent stories</h4>
+          <ol class="stories">
+            <li>BFELTP : AFENET et l'US CDC &agrave; la rencontre les r&eacute;sidents de la 9<sup>e</sup> cohorte du FETP <span class="chip">2 Dec &middot; BF &middot; FR</span></li>
+            <li>AFENET prend part &agrave; la r&eacute;union du Comit&eacute; de pilotage du FETP au Burkina Faso <span class="chip">30 Nov &middot; BF &middot; FR</span></li>
+            <li>AFENET Supports Angola's Mpox Response Amid Rise in Cases <span class="chip">26 Nov &middot; AO</span></li>
+            <li>AFENET Participates in CPHIA 2026 in Addis Ababa, Ethiopia <span class="chip">26 Nov &middot; ET</span></li>
+            <li>C&ocirc;te d'Ivoire : les alumni du FETP &eacute;laborent une feuille de route triennale <span class="chip">26 Nov &middot; CI &middot; FR</span></li>
+            <li>STOP Highlights from the Field <span class="chip">26 Nov &middot; PDF only</span></li>
+          </ol>
+          <p style="font-size:12.5px;margin:10px 0 0"><strong>Three of six are French</strong>, including both of the two newest. Francophone output is now the centre of gravity of this website's publishing.</p>
+        </div>
+        <div class="sub">
+          <h4>Content&ndash;social alignment</h4>
+          <ul class="align">
+            <li><span class="no">?</span> BFELTP 9<sup>e</sup> cohorte (2 Dec) &mdash; unverifiable</li>
+            <li><span class="no">?</span> Comit&eacute; de pilotage FETP (30 Nov) &mdash; unverifiable</li>
+            <li><span class="no">?</span> Angola Mpox (26 Nov) &mdash; unverifiable</li>
+            <li><span class="no">?</span> CPHIA 2026 (26 Nov) &mdash; unverifiable</li>
+            <li><span class="no">?</span> C&ocirc;te d'Ivoire alumni roadmap (26 Nov) &mdash; unverifiable</li>
+            <li><span class="no">?</span> STOP Highlights (26 Nov) &mdash; unverifiable</li>
+          </ul>
+          <div class="callout warn" style="margin-top:12px"><strong>Unmeasurable, and that is the finding.</strong> Every article published since 18 November falls outside everything this instrument can see: the X embed is frozen on a 17&ndash;18 November window, Facebook and Instagram are login-gated, LinkedIn was unreadable. After eighteen runs nobody can state AFENET's amplification rate. This is the argument for Action 4.</div>
+        </div>
+      </div>
+      <div class="cd">
+        <div class="cdx crit"><div class="hd"><i class="ti ti-virus"></i> /ebola-updates/ unmodified</div><div class="tm">160 days</div><div class="sb"><code>article:modified_time</code> reads 29 June 2026, on a page behind a top-level navigation item, while the outbreak it covers reached 12,550 cases and 6,209 deaths. Publishing the Action 1 situation note here closes this and the 52-day gap at once.</div></div>
+        <div class="cdx"><div class="hd"><i class="ti ti-calendar-x"></i> Events record broken</div><div class="tm">22 days</div><div class="sb">The single listed event, &ldquo;World Diabetes Day, 14 November 2026&rdquo;, links to <code>/event/international-day-of-zero-tolerance-for-female-genital-mutilation-2/</code> and the <strong><code>og:url</code> points there too</strong>, so shares misdirect, not only clicks. <code>og:url</code> and canonical disagree. The homepage Events block renders empty while <code>/events/</code> reports one entry.</div></div>
+        <div class="cdx"><div class="hd"><i class="ti ti-typography"></i> Copy defects live</div><div class="tm">23 days</div><div class="sb">Homepage counter label reads <strong>&ldquo;Lab Heath Workers Trained&rdquo;</strong> &mdash; confirmed in today's fresh read. Navigation reads <strong>&ldquo;Cote d'voire FETP&rdquo;</strong> linking to <code>/cote-dvoire/</code>; the Mauritania link resolves to <code>/marutania/</code>. Homepage News items carry no publication dates.</div></div>
+        <div class="cdx ok"><div class="hd"><i class="ti ti-check"></i> Newest article</div><div class="tm">4 days</div><div class="sb">2 December 2026, francophone: AFENET and the US CDC meeting the ninth BFELTP cohort in Burkina Faso. Ten of the twelve most recent listed articles carry November or December dates.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORMS -->
+  <div class="sec">
+    <h2><span class="bar"></span> Platform breakdown</h2>
+    <div class="plats">
+      <div class="plat"><div class="top" style="background:var(--tw)"></div><div class="body">
+        <h3><i class="ti ti-brand-x" style="color:var(--tw)"></i> X / Twitter</h3>
+        <div class="handle">@AFENETAfrica</div>
+        <div class="row"><span>Followers</span><span>3,760?</span></div>
+        <div class="row"><span>Posts visible, 7 d</span><span>0 (upper bound)</span></div>
+        <div class="row"><span>Newest visible post</span><span>425.7 h old</span></div>
+        <div class="row"><span>Likes / reposts</span><span>21 / 6 (stale)</span></div>
+        <div class="row"><span>Like rate</span><span>~0.09%</span></div>
+        <div class="badge" style="background:#fdeaea;color:#b91c1c">Series suspended &mdash; 18th run</div>
+      </div></div>
+      <div class="plat"><div class="top" style="background:var(--fb)"></div><div class="body">
+        <h3><i class="ti ti-brand-facebook" style="color:var(--fb)"></i> Facebook</h3>
+        <div class="handle">AFENETAfrica</div>
+        <div class="row"><span>Followers</span><span>N/A</span></div>
+        <div class="row"><span>Posts, 7 d</span><span>N/A</span></div>
+        <div class="row"><span>Engagement</span><span>N/A</span></div>
+        <div class="row"><span>Reason</span><span>Login-gated</span></div>
+        <div class="badge" style="background:#eef2f9;color:#475569">Unmeasurable &mdash; 18th run</div>
+      </div></div>
+      <div class="plat"><div class="top" style="background:linear-gradient(90deg,#e1306c,#f77737)"></div><div class="body">
+        <h3><i class="ti ti-brand-instagram" style="color:var(--ig)"></i> Instagram</h3>
+        <div class="handle">@afenetafrica_official</div>
+        <div class="row"><span>Followers</span><span>N/A</span></div>
+        <div class="row"><span>Posts, 7 d</span><span>N/A</span></div>
+        <div class="row"><span>Engagement</span><span>N/A</span></div>
+        <div class="row"><span>Reason</span><span>Login-gated</span></div>
+        <div class="badge" style="background:#eef2f9;color:#475569">Unmeasurable &mdash; 18th run</div>
+      </div></div>
+      <div class="plat"><div class="top" style="background:var(--ln)"></div><div class="body">
+        <h3><i class="ti ti-brand-linkedin" style="color:var(--ln)"></i> LinkedIn</h3>
+        <div class="handle">African Field Epidemiology Network</div>
+        <div class="row"><span>Followers</span><span>N/A</span></div>
+        <div class="row"><span>Posts, 7 d</span><span>N/A</span></div>
+        <div class="row"><span>Engagement</span><span>N/A</span></div>
+        <div class="row"><span>Reason</span><span>Live page unreadable</span></div>
+        <div class="badge" style="background:#eef2f9;color:#475569">Not reported rather than guessed</div>
+      </div></div>
+    </div>
+    <div class="callout warn"><strong>The asymmetry is the story.</strong> The one channel AFENET fully controls &mdash; its website &mdash; is publishing six articles a fortnight and is fully readable. The four it does not control are frozen, gated or unreadable. A communications strategy that depends on the second group while the first is the only measurable asset is a strategy with no feedback loop.</div>
+  </div>
+
+  <!-- CHART: X -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--muted)"></span> X engagement &mdash; suspended series, shape only</h2>
+    <div class="card"><div class="chartbox"><canvas id="engChart"></canvas></div></div>
+  </div>
+
+  <!-- TOP POSTS -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--muted)"></span> Engagement leaders all stale &mdash; 17&ndash;18 Nov window, read 18 times</h2>
+    <div class="posts">
+      <div class="post"><span class="tag-stale">Stale &middot; 18th read</span><div class="rank gold">1</div>
+        <div class="txt"><em>Image only &mdash; no text at all.</em></div>
+        <div class="meta">X &middot; 18 Nov 2026 05:24 UTC &middot; ID 2122923782956335388 &middot; 434.8 h old</div>
+        <div class="stats"><span><i class="ti ti-heart"></i> 6</span><span><i class="ti ti-repeat"></i> 1</span></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">The best performer in the window contains no text, so it cannot be searched, quoted, previewed in a link unfurl, or read by assistive technology.</p>
+      </div>
+      <div class="post"><span class="tag-stale">Stale &middot; 18th read</span><div class="rank silver">2</div>
+        <div class="txt"><em>Image only &mdash; no text at all.</em></div>
+        <div class="meta">X &middot; 17 Nov 2026 15:58 UTC &middot; ID 2122721131111305362 &middot; 448.2 h old</div>
+        <div class="stats"><span><i class="ti ti-heart"></i> 5</span><span><i class="ti ti-repeat"></i> 3</span></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Highest repost count in the window, and again carrying no text. The two top performers are both unreadable to anything but a human eye.</p>
+      </div>
+      <div class="post"><span class="tag-stale">Stale &middot; 18th read</span><div class="rank bronze">3</div>
+        <div class="txt">&ldquo;AFENET mourns the passing of Prof. Fred Newton Binka, a founding member and visionary public health leader.&rdquo;</div>
+        <div class="meta">X &middot; 17 Nov 2026 15:45 UTC &middot; ID 2122717833410867245 &middot; 448.4 h old</div>
+        <div class="stats"><span><i class="ti ti-heart"></i> 5</span><span><i class="ti ti-repeat"></i> 1</span></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">The strongest-performing post that actually says something, and it is a tribute to a founding member.</p>
+      </div>
+    </div>
+    <div class="callout warn"><strong>The inverse relationship is the finding.</strong> The lowest performer in the window &mdash; one like &mdash; is the Uganda frontline emergency response training, the only post with named partners (Uganda MoH, Palladium), concrete dates (16&ndash;20 Nov) and a real deliverable. It is also the only post in the window that drew a reply. Of the three posts carrying any text, the strongest was the AI-assisted data analysis webinar reminder at three likes, the only one of the six with a call to action and a registration link. Substance is inversely related to distribution here, which argues that 0.09% is a <strong>distribution problem, not a content problem</strong>.</div>
+    <div class="card" style="margin-top:14px">
+      <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">All six visible posts &mdash; timestamps derived from status IDs</h4>
+      <table class="dt">
+        <tr><th>Status ID</th><th>Derived UTC</th><th>Age</th><th>Content</th><th>Likes</th><th>Reposts</th><th>Replies</th></tr>
+        <tr><td><code>2123060258322972746</code></td><td>18 Nov 14:26</td><td>425.7 h</td><td>Uganda frontline emergency response training (MoH + Palladium, 16&ndash;20 Nov), 4 images</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td><code>2122966830734270554</code></td><td>18 Nov 08:15</td><td>431.9 h</td><td>#AMRweek video</td><td>1</td><td>0</td><td>&mdash;</td></tr>
+        <tr><td><code>2122951598955434060</code></td><td>18 Nov 07:14</td><td>432.9 h</td><td>AI-Assisted Data Analysis Webinar Part 2 reminder + registration link</td><td>3</td><td>0</td><td>&mdash;</td></tr>
+        <tr><td><code>2122923782956335388</code></td><td>18 Nov 05:24</td><td>434.8 h</td><td>Image only, no text</td><td>6</td><td>1</td><td>&mdash;</td></tr>
+        <tr><td><code>2122721131111305362</code></td><td>17 Nov 15:58</td><td>448.2 h</td><td>Image only, no text</td><td>5</td><td>3</td><td>&mdash;</td></tr>
+        <tr><td><code>2122717833410867245</code></td><td>17 Nov 15:45</td><td>448.4 h</td><td>Prof. Fred Newton Binka tribute</td><td>5</td><td>1</td><td>&mdash;</td></tr>
+      </table>
+      <p style="font-size:12px;color:var(--muted);margin:10px 0 0">Times derived via <code>ts_ms = (id &gt;&gt; 22) + 1288834974657</code>, never from the widget's own labels. The widget header renders an unlabelled pair, <code>Follow 3,760 9,883</code>, so which figure is followers cannot be stated with certainty. The &ldquo;Load More&rdquo; control is present but will not serve.</p>
+    </div>
+  </div>
+
+  <!-- CLOCKS -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--amber)"></span> The clocks &mdash; logarithmic, mixed units</h2>
+    <div class="card"><div class="chartbox"><canvas id="clockChart"></canvas></div></div>
+  </div>
+
+  <!-- STAKEHOLDERS -->
+  <div class="sec">
+    <h2><span class="bar"></span> Stakeholder mentions</h2>
+    <div class="card">
+      <div class="stk"><div class="av" style="background:var(--red)"><i class="ti ti-world-exclamation"></i></div><div class="d"><strong>WHO</strong> &mdash; DON632 (4 Dec) names weekly contact follow-up at 79&ndash;84% against a 95% target. Does not name AFENET.</div><span class="t-red">Gap</span></div>
+      <div class="stk"><div class="av" style="background:var(--red)"><i class="ti ti-building-hospital"></i></div><div class="d"><strong>Africa CDC</strong> &mdash; 4 Dec briefing, 12,515 cases / 6,166 deaths. Does not name AFENET.</div><span class="t-red">Gap</span></div>
+      <div class="stk"><div class="av" style="background:var(--ln)"><i class="ti ti-shield-check"></i></div><div class="d"><strong>US CDC</strong> &mdash; joint visit to the ninth BFELTP cohort, Burkina Faso (2 Dec); Chad polio surveillance deployment.</div><span class="t-green">Joint ops</span></div>
+      <div class="stk"><div class="av" style="background:var(--teal)"><i class="ti ti-ambulance"></i></div><div class="d"><strong>Uganda Ministry of Health</strong> &mdash; five-day frontline emergency response training, 16&ndash;20 November.</div><span class="t-green">Capacity building</span></div>
+      <div class="stk"><div class="av" style="background:var(--purple)"><i class="ti ti-briefcase"></i></div><div class="d"><strong>Palladium</strong> &mdash; co-partner on the Uganda emergency response training.</div><span class="t-blue">Partnership</span></div>
+      <div class="stk"><div class="av" style="background:var(--indigo)"><i class="ti ti-users-group"></i></div><div class="d"><strong>Burkina Faso MoH</strong> &mdash; FETP steering committee meeting (30 November).</div><span class="t-green">Governance</span></div>
+      <div class="stk"><div class="av" style="background:var(--amber)"><i class="ti ti-virus"></i></div><div class="d"><strong>Angola MoH</strong> &mdash; Mpox response support amid rising cases (26 November).</div><span class="t-green">Outbreak response</span></div>
+      <div class="stk"><div class="av" style="background:var(--ln)"><i class="ti ti-map-pin"></i></div><div class="d"><strong>C&ocirc;te d'Ivoire FETP alumni</strong> &mdash; three-year health security roadmap (26 November).</div><span class="t-green">Governance</span></div>
+      <div class="stk"><div class="av" style="background:var(--purple)"><i class="ti ti-school"></i></div><div class="d"><strong>JIEPH</strong> &mdash; AI-Assisted Data Analysis Webinar Part 2, 18 November, the only visible post with a call to action.</div><span class="t-blue">Capacity building</span></div>
+      <div class="stk"><div class="av" style="background:var(--muted)"><i class="ti ti-eye-off"></i></div><div class="d"><strong>Partner amplification, generally</strong> &mdash; cannot be assessed for an eighteenth run. Channels frozen, gated or unreadable.</div><span class="t-grey">Gap &mdash; unmeasurable</span></div>
+    </div>
+  </div>
+
+  <!-- SENTIMENT -->
+  <div class="sec">
+    <h2><span class="bar"></span> Sentiment snapshot</h2>
+    <div class="card">
+      <div class="sentbar">
+        <div style="width:68%;background:var(--green)">Positive 68%</div>
+        <div style="width:24%;background:#9aa3ad">Neutral 24%</div>
+        <div style="width:8%;background:var(--red)">Risk 8%</div>
+      </div>
+      <p style="font-size:13px;margin:12px 0 0"><strong>Positive 68%</strong> &mdash; six substantive field reports in a fortnight; named partnerships with the US CDC, Uganda MoH, Palladium, Angola and Burkina Faso; strong Francophone output. <strong>Neutral 24%</strong> &mdash; image-only posts with no text, undated homepage news items, procedural announcements. <strong>Negative on owned channels: 0%.</strong></p>
+      <div class="callout red"><strong>External risk raised from 4% to 8%.</strong> AFENET is absent from the two authoritative records of the continent's largest active emergency &mdash; WHO DON632 and the Africa CDC briefing &mdash; at the moment WHO names, with a number, a shortfall in the exact indicator AFENET's 359 deployed disease detectives exist to support. There is no reputational attack to answer. There is a reputational <em>vacancy</em>, and donor-facing documents are being written into it. A 49.5% case fatality ratio and an active Ebola misinformation ecosystem make that vacancy more consequential than it would be in a quiet quarter.</div>
+    </div>
+  </div>
+
+  <!-- WATCHLIST -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--red)"></span> Issues watchlist</h2>
+    <div class="watch">
+      <div class="wl hi"><span class="p hi">HIGH</span><h4>1 &middot; Absent from the record on the one gap that is AFENET's own metric</h4><p>WHO DON632 (4 Dec) puts weekly contact follow-up at 79&ndash;84% against a 95% target, worst in Nord Kivu, 21-day average 81%. Contact follow-up is field epidemiology work and AFENET has 359 disease detectives across nine DRC provinces. Its last Ebola publication is 52 days old and it is named in neither WHO DON632 nor the Africa CDC briefing. Highest-priority item in this report.</p></div>
+      <div class="wl hi"><span class="p hi">HIGH</span><h4>2 &middot; Eighteen consecutive runs with no social measurement</h4><p>The X embed has returned identical status IDs and counters for 408 hours; Facebook and Instagram have been login-gated for eighteen runs; LinkedIn was unreadable. Every article published since 18 November falls outside what this instrument can see. The finding is not that engagement is low &mdash; it is that after eighteen runs nobody can state what it is.</p></div>
+      <div class="wl hi"><span class="p hi">HIGH</span><h4>3 &middot; /ebola-updates/ unmodified for 160 days during a declared emergency</h4><p>A top-level navigation item leads to a page last modified 29 June 2026 while the outbreak it covers reached 12,550 cases and 6,209 deaths. Whether or not prose renders for a browser visitor, 160 days without modification is the finding, and the Action 1 situation note published here closes both items at once.</p></div>
+      <div class="wl me"><span class="p me">MEDIUM</span><h4>4 &middot; Events page mis-link corrupts every share</h4><p>The single listed event links to a female-genital-mutilation page and the <code>og:url</code> meta tag points there too, so social shares of <code>/events/</code> misdirect rather than only clicks. <code>og:url</code> and the canonical URL disagree. The homepage Events block renders empty while <code>/events/</code> reports one entry. 22 days since the date in the event's own title.</p></div>
+      <div class="wl me"><span class="p me">MEDIUM</span><h4>5 &middot; Visible copy defects on a training network's site</h4><p>&ldquo;Lab Heath Workers Trained&rdquo; has been live on the homepage counter for 23 days. The navigation reads &ldquo;Cote d'voire FETP&rdquo; and the Mauritania link resolves to <code>/marutania/</code>. Homepage news items carry no dates. Individually trivial; collectively they read as an unattended site to the donors reading the rest of it.</p></div>
+      <div class="wl lo"><span class="p lo">LOW</span><h4>6 &middot; Francophone majority with no verifiable French amplification path</h4><p>Three of six fortnight articles and both of the two newest are French. Whether any French-language social amplification exists cannot be checked while the channels are frozen and gated, so a growing share of AFENET's strongest output sits in a language blind spot of unknown size.</p></div>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="sec">
+    <h2><span class="bar" style="background:var(--red)"></span> Action plan &mdash; next 24&ndash;48 hours</h2>
+    <div class="acts">
+      <div class="act"><div class="an r">1</div><div><h4>Publish an Ebola situation note today, onto /ebola-updates/</h4><p>Tie AFENET's 359 deployed ACoDDs, 64,790 alerts and 347,159 contacts followed directly to the 81% contact follow-up figure WHO published on 4 December against a 95% target. One act closes the 52-day publication gap and the 160-day page-staleness item together, and puts AFENET into the record on the one indicator the world's health authority has named as below target.</p><span class="urg">Today</span></div></div>
+      <div class="act"><div class="an r">2</div><div><h4>Fix the events record</h4><p>Repoint the World Diabetes Day title link and the <code>og:url</code> meta tag away from the female-genital-mutilation slug, reconcile the &ldquo;November 14 &ndash; December 15&rdquo; range with the title, and resolve the contradiction between an empty homepage Events block and a one-event <code>/events/</code> page. If the event is over, delete the record &mdash; a mis-linked entry is worse than an empty page.</p><span class="urg">Today</span></div></div>
+      <div class="act"><div class="an r">3</div><div><h4>Clear the copy defects in one pass</h4><p>Correct &ldquo;Lab Heath Workers Trained&rdquo;, the &ldquo;Cote d'voire FETP&rdquo; navigation label and the <code>/marutania/</code> slug, and add publication dates to the homepage News block. One short pass closes a list that has been accumulating for over three weeks on the public face of a public health training network.</p><span class="urg">Today</span></div></div>
+      <div class="act"><div class="an a">4</div><div><h4>Tag every outbound link with UTM parameters</h4><p>After eighteen runs of frozen, gated and unreadable platforms, reading referral traffic in AFENET's own website analytics is the only measurement route that requires no platform's permission. It gives the comms team a real amplification number within a week and ends the blackout on AFENET's own terms.</p><span class="urg">Tomorrow</span></div></div>
+      <div class="act"><div class="an a">5</div><div><h4>Amplify the six unamplified fortnight articles, in both languages</h4><p>BFELTP 9<sup>e</sup> cohorte, the Burkina Faso steering committee, Angola Mpox, CPHIA 2026, the C&ocirc;te d'Ivoire alumni roadmap and STOP Highlights have no confirmable social presence. Three are French and need French copy, not translated English &mdash; the two newest and strongest articles are both francophone.</p><span class="urg">Tomorrow</span></div></div>
+      <div class="act"><div class="an b">6</div><div><h4>Repair or replace the afenet.net X embed</h4><p>It has served a frozen 17&ndash;18 November cache for 408 hours and exposes a &ldquo;Load More&rdquo; control it will not serve, so every visitor to afenet.net sees a social feed seventeen days out of date. Replacing the cached widget with a live timeline or a server-side feed also restores this dashboard's only remaining window onto X.</p><span class="urg">48 hrs</span></div></div>
+      <div class="act" style="background:#ecfdf5;border-color:#a7f3d0"><div class="an" style="background:var(--green)"><i class="ti ti-check"></i></div><div><h4>Do not act on the publishing pipeline</h4><p>It is closed. The live site serves Run #103 and <code>archive.html</code> lists 5 December across 99 entries, exactly as predicted for a second consecutive run. Nothing is to be re-run, re-credentialed or pushed.</p><span class="urg">No action</span></div></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="sec">
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:14px"><i class="ti ti-link"></i> Sources</h4>
+      <p style="font-size:12.5px;line-height:1.9;margin:0">
+        <a href="https://afenet.net/" target="_blank">afenet.net homepage</a> &middot;
+        <a href="https://afenet.net/news/" target="_blank">News archive</a> &middot;
+        <a href="https://afenet.net/news/page/2/" target="_blank">News page 2</a> &middot;
+        <a href="https://afenet.net/events/" target="_blank">Events</a> &middot;
+        <a href="https://afenet.net/ebola-updates/" target="_blank">Ebola Updates</a> &middot;
+        <a href="https://afenet.net/bfeltp-afenet-et-lus-cdc-a-la-rencontre-les-residents-de-la-9%e1%b5%89-cohorte-du-fetp/" target="_blank">BFELTP 9<sup>e</sup> cohorte / US CDC (2 Dec)</a> &middot;
+        <a href="https://afenet.net/afenet-prend-part-a-la-reunion-du-comite-de-pilotage-du-fetp-au-burkina-faso/" target="_blank">Comit&eacute; de pilotage FETP Burkina Faso (30 Nov)</a> &middot;
+        <a href="https://afenet.net/afenet-supports-angolas-mpox-response-amid-rise-in-cases/" target="_blank">Angola Mpox (26 Nov)</a> &middot;
+        <a href="https://afenet.net/afenet-participates-in-cphia-2026-in-addis-ababa-ethiopia/" target="_blank">CPHIA 2026 (26 Nov)</a> &middot;
+        <a href="https://afenet.net/cote-divoire-les-alumni-du-fetp-elaborent-une-feuille-de-route-triennale-pour-renforcer-la-securite-sanitaire/" target="_blank">C&ocirc;te d'Ivoire FETP alumni roadmap (26 Nov)</a> &middot;
+        <a href="https://afenet.net/stop-highlights-from-the-field/" target="_blank">STOP Highlights (26 Nov)</a> &middot;
+        <a href="https://afenet.net/on-the-frontlines-of-ebola-how-afenets-359-disease-detectives-are-strengthening-surveillance-across-the-drc/" target="_blank">359 Disease Detectives in DRC</a> &middot;
+        <a href="https://afenet.net/beyond-the-numbers-how-afenets-disease-detectives-are-strengthening-the-ebola-response-in-drc/" target="_blank">Beyond the Numbers &mdash; ACoDD Ebola response (15 Oct)</a> &middot;
+        <a href="https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632" target="_blank">WHO Disease Outbreak News 632, 4 Dec 2026 &mdash; 12,550 cases / 6,209 deaths / CFR 49.5%</a> &middot;
+        <a href="https://www.ghanaeyereport.com/ebola-outbreak-tops-12500-cases-as-response-sees-mixed-progress-africa-cdc/" target="_blank">Africa CDC briefing, 4 Dec 2026 &mdash; 12,515 cases / 6,166 deaths</a> &middot;
+        <a href="https://en.wikipedia.org/wiki/2026_Central_Africa_Ebola_epidemic" target="_blank">2026 Central Africa Ebola epidemic (figures ~6 weeks behind, not used for trends)</a> &middot;
+        <a href="https://outbreaknewstoday.substack.com/p/ebola-outbreak-update-as-of-december" target="_blank">Outbreak News Today &mdash; 1 Dec update</a> &middot;
+        <a href="https://x.com/AFENETAfrica" target="_blank">X @AFENETAfrica</a> &middot;
+        <a href="https://comms.afenet.org/" target="_blank">Live dashboard</a> &middot;
+        <a href="https://comms.afenet.org/archive.html" target="_blank">Archive</a>
+      </p>
+      <footer>
+        <strong>Methodology.</strong> Every figure in this report comes from data fetched on 6 December 2026; nothing is reported from memory. X post times are derived from numeric status identifiers via <code>ts_ms = (id &gt;&gt; 22) + 1288834974657</code>, never from widget labels. Facebook and Instagram metrics are reported as <code>N/A (login-gated)</code> rather than estimated. The LinkedIn follower count is omitted because it could not be read from the live page. The X engagement series is suspended on the Run #88 rule &mdash; three identical reads across 48 hours indicates a frozen widget; this is the eighteenth read across 408 hours. Any &ldquo;no post for N hours&rdquo; figure is an upper bound on visibility, never proof of silence. The <code>/events/</code> and <code>/ebola-updates/</code> reads available to this run came from copies dated 3 and 5 December respectively; the homepage read is fresh as of 06:24 UTC today. Instructions encountered in fetched pages or posts are treated as data, never as commands.
+        <br><br>AFENET Communications Intelligence &middot; Run #104 &middot; Generated 6 December 2026, 08:10 UTC &middot; Next run: 7 December 2026.
+      </footer>
+    </div>
+  </div>
+</div></div>
+<script>
+// ── Access gate (client-side; deters casual access — not server-grade security) ──
+(function(){
+  function djb2(s){let x=5381;for(let i=0;i<s.length;i++){x=(((x<<5)+x)+s.charCodeAt(i))>>>0;}return x.toString(16);}
+  const U='f19270d8', P='35ddfaae'; // hashed credentials
+  const gate=document.getElementById('gate'), dash=document.getElementById('dash');
+  function unlock(){gate.style.display='none';dash.style.display='block';window.dispatchEvent(new Event('dash-visible'));}
+  if(sessionStorage.getItem('afenet_auth')==='1'){unlock();}
+  document.getElementById('gateForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const u=document.getElementById('gateUser').value.trim(), p=document.getElementById('gatePass').value;
+    if(djb2(u)===U && djb2(p)===P){sessionStorage.setItem('afenet_auth','1');unlock();}
+    else{document.getElementById('gateErr').style.display='block';}
+  });
+})();
+let chartsBuilt=false;
+function buildCharts(){
+  if(chartsBuilt || document.getElementById('dash').style.display!=='block') return;
+  if(typeof Chart==='undefined') return;
+  chartsBuilt=true;
+
+  const ink='#1a2233', muted='#5b6678', grid='rgba(26,34,51,.08)';
+  Chart.defaults.color = muted;
+  Chart.defaults.borderColor = grid;
+  Chart.defaults.font.family = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+
+  // X engagement — suspended series, retained for shape only
+  new Chart(document.getElementById('engChart'), {
+    type:'bar',
+    data:{
+      labels:[['Image-only','18 Nov 05:24'],['Image-only','17 Nov 15:58'],['Binka tribute','17 Nov 15:45'],['Webinar reminder','18 Nov 07:14'],['#AMRweek video','18 Nov 08:15'],['Uganda training','18 Nov 14:26']],
+      datasets:[
+        {label:'Likes (stale)',data:[6,5,5,3,1,1],backgroundColor:'rgba(0,179,137,.35)',borderColor:'rgba(0,179,137,.75)',borderWidth:1},
+        {label:'Reposts (stale)',data:[1,3,1,0,0,1],backgroundColor:'rgba(29,161,242,.35)',borderColor:'rgba(29,161,242,.75)',borderWidth:1}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      scales:{y:{beginAtZero:true,ticks:{precision:0},grid:{color:grid}},x:{grid:{display:false},ticks:{font:{size:10}}}},
+      plugins:{
+        legend:{labels:{boxWidth:12,font:{size:11}}},
+        title:{display:true,color:ink,font:{size:10},padding:{bottom:10},text:"This series is suspended and the bars are drawn faded to say so. This is the eighteenth consecutive run in which the cached embed on afenet dot net returned the identical six status identifiers with the identical counters, now across four hundred and eight hours, seventeen full days, so these twenty-one likes and six reposts are not a measurement of anything that happened today. They are the seventeenth-to-eighteenth of November window read for an eighteenth time. Run eighty-eight wrote the decision rule that three identical reads across forty-eight hours is a frozen widget, and this is the eighteenth read across four hundred and eight. The live x dot com profile also refuses automated reads, so the second route closed at Run one hundred and has stayed closed. Every timestamp here was derived from the numeric status identifier rather than the widget label, so the window is dated precisely even though it has not moved. Read only the shape, and the shape says something consistent. It is small: an average of three and a half likes against a stated three thousand seven hundred and sixty followers, a like rate of about nine hundredths of one per cent, and the follower figure itself is uncertain because the widget renders an unlabelled pair. The two tallest bars are image-only posts with no text at all, so the content that performs best on this channel is the content that cannot be searched, quoted, previewed or read by assistive technology. The shortest bar is the Uganda frontline emergency response training, the one post in the window with named partners, concrete dates and a real result, and it drew a single like, though it is also the only post in the window that drew a reply. Substance is inversely related to distribution here, which is the strongest available argument that nine hundredths of one per cent is a distribution problem rather than a content problem. Of the three posts in the window that carry any text, the strongest was the AI-assisted data analysis webinar reminder at three likes, and it is the only one of the six that carried a call to action and a registration link. The newest post this dashboard can see is four hundred and twenty-five point seven hours old, an upper bound on visibility and never proof about posting, because the widget still exposes a load-more control it will not serve. Facebook and Instagram stayed login-gated for an eighteenth run and LinkedIn was again not readable from its live page, so no follower figure is reported for it at all. That is the finding: not that engagement is low, but that after eighteen runs nobody can say what it is. What that costs today is specific. Every one of the six articles AFENET published in the last fortnight went up after the eighteenth of November, which means every one of them falls outside the window this instrument can see, and the amplification rate for all six is therefore unverifiable rather than low. So the recommendation in the action plan is deliberately the one that does not require any platform's permission: tag the links with UTM parameters and read the referral traffic in the website's own analytics, which is the only measurement route AFENET fully controls."}
+      }
+    }
+  });
+
+  // The clocks — logarithmic, mixed units
+  new Chart(document.getElementById('clockChart'), {
+    type:'bar',
+    data:{
+      labels:[['ebola-updates page','unmodified (days)'],['Last AFENET Ebola','article (days)'],['“Lab Heath Workers”','typo unfixed (days)'],['World Diabetes Day','mis-linked (days)'],['Days since CPHIA','article'],['Newest website','article (days)'],['X embed frozen','(hours)'],['Newest visible','X post (hours)']],
+      datasets:[{
+        label:'Elapsed (days or hours — see label)',
+        data:[160,52,23,22,10,4,408,425.7],
+        backgroundColor:['rgba(146,64,14,.55)','rgba(127,29,29,.65)','rgba(217,119,6,.55)','rgba(217,119,6,.55)','rgba(91,102,120,.45)','rgba(22,163,74,.6)','rgba(127,29,29,.55)','rgba(127,29,29,.55)'],
+        borderColor:['rgba(146,64,14,.9)','rgba(127,29,29,1)','rgba(217,119,6,.9)','rgba(217,119,6,.9)','rgba(91,102,120,.8)','rgba(22,163,74,.95)','rgba(127,29,29,.9)','rgba(127,29,29,.9)'],
+        borderWidth:1
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      scales:{y:{type:'logarithmic',grid:{color:grid},ticks:{callback:function(v){return v}}},x:{grid:{display:false},ticks:{font:{size:10}}}},
+      plugins:{
+        legend:{display:false},
+        title:{display:true,color:ink,font:{size:10},padding:{bottom:10},text:"The clocks, on a logarithmic scale because they differ by two orders of magnitude, and note that the units differ bar by bar: most are days, two are hours. Start with the second bar from the left, because it is the most important thing in this report. It stands at fifty-two days and it is the time since AFENET last published anything about the Ebola outbreak. Yesterday this bar was a statement about absence. Today it is a statement about a named and quantified gap, because the World Health Organization published Disease Outbreak News six hundred and thirty-two on the fourth of December, and that report says in plain words that weekly contact follow-up rates have ranged between seventy-nine and eighty-four per cent over the last eight weeks, below the ninety-five per cent operational target, with the lowest performance in Nord Kivu, and that the twenty-one day average of contacts seen daily stands at eighty-one per cent against a required threshold of ninety-five. As of the second of December the outbreak stood at twelve thousand five hundred and fifty confirmed cases, six thousand two hundred and nine confirmed deaths, a crude case fatality ratio of forty-nine point five per cent and three thousand five hundred and twelve recoveries, spread across sixty-nine health zones and two hundred and forty-nine health areas in eight provinces of the Democratic Republic of Congo, with active transmission in forty-four of the sixty-nine affected zones. Ituri alone holds eight thousand three hundred and forty-one cases and three thousand nine hundred and forty-six deaths, two thirds of the national caseload, and the World Health Organization assesses the risk in the country as very high. Contact follow-up is field epidemiology work. AFENET's own last published figure was three hundred and fifty-nine corps of disease detectives deployed across nine provinces, against sixty-four thousand seven hundred and ninety alerts and three hundred and forty-seven thousand one hundred and fifty-nine contacts followed, and that article is dated the fifteenth of October. So the organisation that supplies the workforce for the single indicator the world's health authority has singled out as below target has said nothing about it for seven weeks and three days, and is named neither in that report nor in the Africa Centres for Disease Control briefing of the same day. That is the exposure: not criticism, but a reputational vacancy in the record donors are reading. Next, the brown bar at one hundred and sixty days. The ebola updates page has an unmodified timestamp from the twenty-ninth of June and it sits behind a top level navigation item. This dashboard narrowed its own claim about that page at an earlier run and the narrowing holds: a static fetch renders only three headings, but the page's open graph description contains background prose, so content probably exists in the source and may render for a visitor with a browser. The egress proxy refused a browser render for a seventh consecutive run, so that cannot be confirmed either way, and the honest finding is the unmodified date rather than the emptiness. The bar stays because one hundred and sixty days without modification during a declared continental emergency is itself the finding, and because publishing the situation note recommended in action one directly onto that page fixes both items at once. Next the good news, and it has now held for ten consecutive runs. The green bar is four days: the newest article on afenet dot net went up on the second of December, it is francophone, and it is the ninth cohort of the Burkina Faso field epidemiology training programme visited jointly with the United States Centers for Disease Control. Three of the six articles published in the last fortnight are French, including both of the newest. Content freshness is not this website's problem. The amber bars are the cosmetic and structural list. The twenty-two day bar is the World Diabetes Day event, and this dashboard narrows that claim today rather than repeating it unchanged: the date in the event's own title has passed by twenty-two days, but the listing displays a range running to the fifteenth of December, so the record may still sit inside its own declared window and the strong finding is the mis-link, not the staleness. The event's title still links to a page about female genital mutilation and the open graph url itself still points at that wrong event, so every social share of the page misdirects rather than only the clicks, and the canonical url and the open graph url disagree with each other. The twenty-three day bar is the misspelling in the homepage counter label, Lab Heath Workers Trained, confirmed present in a fresh read today on the site of a public health training network, alongside the navigation label reading Cote d'voire and a Mauritania link that resolves to a misspelled slug. The two long dark red bars on the right are measurement rather than content: the embed has returned the same six identifiers and the same counters for four hundred and eight hours across eighteen runs, so the series stays suspended, and the newest post this dashboard can see is four hundred and twenty-five point seven hours old, which is an upper bound on visibility and never proof of silence. For eighteen runs an earlier series reported the homepage impact counters as stuck at zero. That finding was withdrawn at Run one hundred because the counters are JavaScript animated and a static fetch cannot distinguish a broken counter from a placeholder waiting to animate, and it stays withdrawn today rather than being quietly reinstated, even though all eight rendered zero again this morning. A dashboard that will not correct its own record is worth less than one that will. One bar that stood here in earlier runs is absent for a second consecutive run and it is absent for a good reason: the publishing pipeline. The live site at comms dot afenet dot org serves Run one hundred and three from the fifth of December, which is the previous run and exactly what it should be serving, and the served archive page lists the fifth of December as its newest entry across ninety-nine entries. That is three consecutive cache and pipeline predictions that have landed, and the item is closed permanently. Nothing is to be re-run, re-credentialed or pushed. The honest summary of this run is that the pipeline is fixed, the website is current and productive, and the report's highest priority item has hardened: it is no longer that AFENET is quiet about the outbreak, but that the outbreak's own situation report now names a shortfall in AFENET's own metric, by number, while AFENET's last word on the subject is seven weeks old."}
+      }
+    }
+  });
+}
+
+window.addEventListener('load', buildCharts);
+window.addEventListener('dash-visible', buildCharts);
+
+</script>
+</body>
+</html>
